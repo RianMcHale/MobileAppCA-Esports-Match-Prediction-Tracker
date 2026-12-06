@@ -52,6 +52,17 @@
             android:layout_marginTop="6dp"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
+        <!-- the photo saved with the prediction, hidden if there is none (lab 07). -->
+        <ImageView
+            android:id="@+id/historyImage"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginTop="8dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/prediction_image"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
         <!-- pending, correct, or incorrect result. -->
         <TextView
             android:id="@+id/historyResult"

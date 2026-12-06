@@ -188,6 +188,14 @@ class PredictionActivity : AppCompatActivity() {
             // puts the saved note back in the box.
             noteInput.setText(prediction.note ?: "")
 
+            // puts the saved photo back in the preview (lab 07).
+            selectedImageUri = prediction.imageUri?.let { Uri.parse(it) }
+            if (selectedImageUri != null) {
+                imagePreview.setImageURI(selectedImageUri)
+            } else {
+                imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+            }
+
             // puts the saved watched location back on the form.
             val lat = prediction.watchedLatitude
             val lng = prediction.watchedLongitude
