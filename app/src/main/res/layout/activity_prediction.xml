@@ -160,6 +160,27 @@
                         android:text="@string/no_watch_location"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
+                    <!-- preview of the photo picked for this prediction (lab 07). -->
+                    <ImageView
+                        android:id="@+id/predictionImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="12dp"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/prediction_image"
+                        android:scaleType="centerCrop"
+                        android:src="@android:drawable/ic_menu_gallery" />
+
+                    <!-- opens the file picker to choose a photo. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/imagePickButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/pick_image"
+                        app:cornerRadius="12dp" />
+
                     <!-- saves the selected prediction. -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/savePredictionButton"

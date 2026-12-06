@@ -89,4 +89,6 @@
     <string name="delete_prediction_message">Your pick for %1$s vs %2$s will be removed.</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
+    <string name="pick_image">Add a photo</string>
+    <string name="prediction_image">Photo for this prediction</string>
 </resources>

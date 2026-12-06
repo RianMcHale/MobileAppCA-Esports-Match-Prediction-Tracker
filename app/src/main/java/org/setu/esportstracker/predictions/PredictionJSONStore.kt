@@ -95,7 +95,8 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
             predictedTeamId = prediction.predictedTeamId,
             note = prediction.note,
             watchedLatitude = prediction.watchedLatitude,
-            watchedLongitude = prediction.watchedLongitude
+            watchedLongitude = prediction.watchedLongitude,
+            imageUri = prediction.imageUri
         )
         save()
         Timber.d("Updated prediction for match %d", prediction.matchId)

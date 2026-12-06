@@ -10,7 +10,8 @@ data class Prediction(
     val match: EsportsMatch, // keeps the teams available after the list changes.
     val note: String? = null, // the user's reason for the pick. older saves have no note.
     val watchedLatitude: Double? = null, // where the user watched the match, from the map picker.
-    val watchedLongitude: Double? = null
+    val watchedLongitude: Double? = null,
+    val imageUri: String? = null // a photo from the match, saved as a uri string (lab 07).
 ) {
     // checks the prediction before it is saved. require() throws an error with the message if a check fails.
     fun validate() {
