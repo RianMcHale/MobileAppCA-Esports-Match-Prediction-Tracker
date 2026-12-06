@@ -1,8 +1,11 @@
 package org.setu.esportstracker.matches
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -12,6 +15,7 @@ import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
 import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
+import org.setu.esportstracker.predictions.PredictionActivity
 import timber.log.Timber
 
 // shows a world map with a pin for every place that has upcoming matches (lab 10 map list).
@@ -19,6 +23,7 @@ class VenueMapActivity : AppCompatActivity() {
     private lateinit var mapView: MapView
     private lateinit var venueTitle: TextView
     private lateinit var venueDetails: TextView
+    private lateinit var matchesList: RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +44,8 @@ class VenueMapActivity : AppCompatActivity() {
         mapView = findViewById(R.id.venueMap)
         venueTitle = findViewById(R.id.venueTitleText)
         venueDetails = findViewById(R.id.venueDetailsText)
+        matchesList = findViewById(R.id.venueMatchesList)
+        matchesList.layoutManager = LinearLayoutManager(this)
 
         // sets up openstreetmap, zoomed out to show the whole world.
         mapView.setTileSource(TileSourceFactory.MAPNIK)
@@ -106,10 +113,19 @@ class VenueMapActivity : AppCompatActivity() {
         mapView.invalidate()
     }
 
-    // shows the selected venue's name and how many matches are there.
+    // shows the selected venue's name, how many matches are there, and the matches themselves.
     private fun displayVenue(name: String, venueMatches: List<EsportsMatch>) {
         venueTitle.text = name
         venueDetails.text = getString(R.string.venue_match_count, venueMatches.size)
+        Timber.d("Selected venue %s with %d matches", name, venueMatches.size)
+
+        // reuses the match list adapter. tapping a match opens the prediction form.
+        matchesList.adapter = MatchAdapter(venueMatches, MatchCategory.UPCOMING) { match ->
+            val intent = Intent(this, PredictionActivity::class.java)
+            intent.putExtra(PredictionActivity.EXTRA_MATCH_ID, match.id)
+            intent.putExtra(PredictionActivity.EXTRA_MATCH, match)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {
