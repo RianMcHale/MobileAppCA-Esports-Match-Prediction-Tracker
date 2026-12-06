@@ -85,4 +85,7 @@ dependencies {
 
     // gson turns predictions into json text and back again.
     implementation(libs.gson)
+
+    // timber writes debug logs to logcat.
+    implementation(libs.timber)
 }

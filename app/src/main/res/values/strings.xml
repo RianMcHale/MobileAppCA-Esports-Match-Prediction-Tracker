@@ -44,6 +44,7 @@
     <string name="select_team_error">Please select a team.</string>
     <string name="save_prediction">Save prediction</string>
     <string name="prediction_saved_for">Prediction saved: %1$s</string>
+    <string name="update_prediction">Update prediction</string>
 
     <!-- history, accuracy, and official result text. -->
     <string name="history_title">Prediction history</string>
@@ -58,4 +59,12 @@
     <string name="checking_results">Checking official results…</string>
     <string name="results_checked">Official results checked</string>
     <string name="results_check_failed">Could not check results. Try opening history again.</string>
+    <string name="history_hint">Tap a prediction to change it, or hold it to delete it.</string>
+    <string name="prediction_locked">This match has started, so the pick is locked.</string>
+
+    <!-- delete confirmation dialog. -->
+    <string name="delete_prediction_title">Delete prediction?</string>
+    <string name="delete_prediction_message">Your pick for %1$s vs %2$s will be removed.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
 </resources>

@@ -1,10 +1,12 @@
 package org.setu.esportstracker.predictions
 
+import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -15,6 +17,7 @@ import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.PandaScoreResultService
+import timber.log.Timber
 
 // shows saved picks, official winners, and prediction accuracy.
 class PredictionHistoryActivity : AppCompatActivity() {
@@ -48,7 +51,22 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
         // sets up the list with an empty adapter until onResume loads the data.
         val recyclerView = findViewById<RecyclerView>(R.id.historyRecyclerView)
-        adapter = PredictionAdapter(emptyList())
+        adapter = PredictionAdapter(
+            predictions = emptyList(),
+            listener = object : PredictionListener {
+
+                // a tap opens the prediction form so the pick can be changed.
+                override fun onPredictionClick(prediction: Prediction) {
+                    editPrediction(prediction)
+                }
+
+                // a long press asks before deleting.
+                override fun onPredictionLongClick(prediction: Prediction): Boolean {
+                    confirmDelete(prediction)
+                    return true
+                }
+            }
+        )
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
     }
@@ -89,6 +107,49 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
         // gives the adapter the latest list so the cards are redrawn.
         adapter.updatePredictions(predictions)
+    }
+
+    // opens the form for an upcoming match, the same way the match list does.
+    private fun editPrediction(prediction: Prediction) {
+        val match = prediction.match
+        Timber.d("Editing prediction for match %d", match.id)
+
+        // a started or finished match cannot be changed.
+        if (match.winnerTeamId != null ||
+            match.startTimeUtcMillis <= System.currentTimeMillis()
+        ) {
+            Toast.makeText(this, R.string.prediction_locked, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val intent = Intent(this, PredictionActivity::class.java)
+        intent.putExtra(PredictionActivity.EXTRA_MATCH_ID, match.id)
+        intent.putExtra(PredictionActivity.EXTRA_MATCH, match)
+        startActivity(intent)
+    }
+
+    // shows a dialog so a prediction is not deleted by accident.
+    private fun confirmDelete(prediction: Prediction) {
+        val match = prediction.match
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.delete_prediction_title)
+            .setMessage(
+                getString(
+                    R.string.delete_prediction_message,
+                    match.teamOneName,
+                    match.teamTwoName
+                )
+            )
+            .setPositiveButton(R.string.delete) { _, _ ->
+                Timber.d("Deleting prediction for match %d", prediction.matchId)
+
+                // removes it from the json file, then redraws the list.
+                AppData.predictions.delete(prediction.matchId)
+                showHistory()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     // prevents a second result check starting before the first one finishes.
@@ -139,11 +200,7 @@ class PredictionHistoryActivity : AppCompatActivity() {
                 }
             } catch (error: Exception) {
                 // keeps api failure details in logcat.
-                Log.e(
-                    "PredictionHistory",
-                    "Could not check official results",
-                    error
-                )
+                Timber.e(error, "Could not check official results")
 
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread

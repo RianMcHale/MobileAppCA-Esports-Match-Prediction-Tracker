@@ -16,6 +16,7 @@ import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.EsportsMatch
+import timber.log.Timber
 
 // lets the user pick a winner for an upcoming match.
 class PredictionActivity : AppCompatActivity() {
@@ -86,7 +87,11 @@ class PredictionActivity : AppCompatActivity() {
         teamOneRadio.text = match.teamOneName
         teamTwoRadio.text = match.teamTwoName
 
-        // shows an existing pick and prevents it being saved again.
+        // a pick can only be changed before the match starts.
+        val canEdit = match.winnerTeamId == null &&
+                match.startTimeUtcMillis > System.currentTimeMillis()
+
+        // shows an existing pick, and locks it once the match has started.
         fun showSavedPrediction(prediction: Prediction) {
             val choseTeamOne = prediction.predictedTeamId == match.teamOneId
             val teamName = if (choseTeamOne) match.teamOneName else match.teamTwoName
@@ -96,10 +101,15 @@ class PredictionActivity : AppCompatActivity() {
                 if (choseTeamOne) R.id.teamOneRadio else R.id.teamTwoRadio
             )
 
-            // locks the choices and save button after a pick exists.
-            teamOneRadio.isEnabled = false
-            teamTwoRadio.isEnabled = false
-            saveButton.isEnabled = false
+            if (canEdit) {
+                // the same form is reused to edit the pick.
+                saveButton.setText(R.string.update_prediction)
+            } else {
+                // locks the choices and save button once the match has started.
+                teamOneRadio.isEnabled = false
+                teamTwoRadio.isEnabled = false
+                saveButton.isEnabled = false
+            }
 
             // tells the user which team was saved.
             status.text = getString(R.string.prediction_saved_for, teamName)
@@ -138,8 +148,17 @@ class PredictionActivity : AppCompatActivity() {
                 match = match
             )
 
-            // shows the saved pick, or the existing pick if save was rejected.
-            if (AppData.predictions.save(prediction)) {
+            // updates the pick if one exists already, otherwise saves a new one.
+            val existing = AppData.predictions.findOne(match.id)
+            Timber.d("Saving pick %d for match %d", chosenTeamId, match.id)
+            val saved = if (existing != null) {
+                AppData.predictions.update(prediction)
+            } else {
+                AppData.predictions.save(prediction)
+            }
+
+            // shows the saved pick, or the existing pick if it was rejected.
+            if (saved) {
                 showSavedPrediction(prediction)
             } else {
                 AppData.predictions.findOne(match.id)?.let {

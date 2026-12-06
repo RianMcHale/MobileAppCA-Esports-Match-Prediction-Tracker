@@ -2,6 +2,7 @@ package org.setu.esportstracker.predictions
 
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
+import timber.log.Timber
 import java.io.File
 
 // keeps predictions in a json file so they are still there after the app closes.
@@ -44,6 +45,7 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
 
         predictions.add(prediction)
         save()
+        Timber.d("Created prediction for match %d", prediction.matchId)
         return true
     }
 
@@ -69,6 +71,40 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
         return true
     }
 
+    // swaps the picked team on a saved prediction and saves the file.
+    override fun update(prediction: Prediction): Boolean {
+        val index = predictions.indexOfFirst { it.matchId == prediction.matchId }
+
+        // cannot update a prediction that was never saved.
+        if (index == -1) return false
+
+        val match = predictions[index].match
+
+        // the new pick must still be one of the two teams.
+        if (prediction.predictedTeamId != match.teamOneId &&
+            prediction.predictedTeamId != match.teamTwoId
+        ) return false
+
+        predictions[index] = predictions[index].copy(
+            predictedTeamId = prediction.predictedTeamId
+        )
+        save()
+        Timber.d("Updated prediction for match %d", prediction.matchId)
+        return true
+    }
+
+    // removes a prediction and saves the file again.
+    override fun delete(matchId: Long): Boolean {
+        val removed = predictions.removeIf { it.matchId == matchId }
+
+        // only rewrites the file when something was actually removed.
+        if (removed) {
+            save()
+            Timber.d("Deleted prediction for match %d", matchId)
+        }
+        return removed
+    }
+
     // loads the json file into the predictions list.
     private fun load() {
         // nothing has been saved yet the first time the app runs.
@@ -83,6 +119,7 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
 
         predictions.clear()
         predictions.addAll(loaded)
+        Timber.d("Loaded %d predictions from %s", predictions.size, file.name)
     }
 
     // writes the whole list back to the json file.
