@@ -34,6 +34,14 @@
             android:textSize="22sp"
             android:textStyle="bold" />
 
+        <!-- tells the user how to delete a prediction. -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/history_hint"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
         <!-- shows whether pandascore results were checked. -->
         <TextView
             android:id="@+id/historySyncStatus"

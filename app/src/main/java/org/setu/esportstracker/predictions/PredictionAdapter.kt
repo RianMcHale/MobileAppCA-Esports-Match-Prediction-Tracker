@@ -9,7 +9,8 @@ import org.setu.esportstracker.R
 
 // puts saved predictions into the cards shown in the history list.
 class PredictionAdapter(
-    private var predictions: List<Prediction> // predictions to display.
+    private var predictions: List<Prediction>, // predictions to display.
+    private val listener: PredictionListener // the screen that handles taps.
 ) : RecyclerView.Adapter<PredictionAdapter.PredictionViewHolder>() {
 
     // keeps references to the text views inside one history card.
@@ -76,6 +77,15 @@ class PredictionAdapter(
                 }
 
             context.getString(R.string.history_result, winnerName, verdict)
+        }
+
+        // the whole card is the button, so there are no separate edit or delete buttons.
+        holder.itemView.setOnClickListener {
+            listener.onPredictionClick(prediction)
+        }
+
+        holder.itemView.setOnLongClickListener {
+            listener.onPredictionLongClick(prediction)
         }
     }
 

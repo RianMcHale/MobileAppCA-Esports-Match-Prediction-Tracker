@@ -69,6 +69,15 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
         return true
     }
 
+    // removes a prediction and saves the file again.
+    override fun delete(matchId: Long): Boolean {
+        val removed = predictions.removeIf { it.matchId == matchId }
+
+        // only rewrites the file when something was actually removed.
+        if (removed) save()
+        return removed
+    }
+
     // loads the json file into the predictions list.
     private fun load() {
         // nothing has been saved yet the first time the app runs.

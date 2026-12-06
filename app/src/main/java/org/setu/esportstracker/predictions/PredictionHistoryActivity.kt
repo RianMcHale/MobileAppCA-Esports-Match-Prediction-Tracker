@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -48,7 +49,21 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
         // sets up the list with an empty adapter until onResume loads the data.
         val recyclerView = findViewById<RecyclerView>(R.id.historyRecyclerView)
-        adapter = PredictionAdapter(emptyList())
+        adapter = PredictionAdapter(
+            predictions = emptyList(),
+            listener = object : PredictionListener {
+
+                // editing a pick is added in the next step.
+                override fun onPredictionClick(prediction: Prediction) {
+                }
+
+                // a long press asks before deleting.
+                override fun onPredictionLongClick(prediction: Prediction): Boolean {
+                    confirmDelete(prediction)
+                    return true
+                }
+            }
+        )
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
     }
@@ -89,6 +104,28 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
         // gives the adapter the latest list so the cards are redrawn.
         adapter.updatePredictions(predictions)
+    }
+
+    // shows a dialog so a prediction is not deleted by accident.
+    private fun confirmDelete(prediction: Prediction) {
+        val match = prediction.match
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.delete_prediction_title)
+            .setMessage(
+                getString(
+                    R.string.delete_prediction_message,
+                    match.teamOneName,
+                    match.teamTwoName
+                )
+            )
+            .setPositiveButton(R.string.delete) { _, _ ->
+                // removes it from the json file, then redraws the list.
+                AppData.predictions.delete(prediction.matchId)
+                showHistory()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     // prevents a second result check starting before the first one finishes.
