@@ -126,9 +126,15 @@ class PredictionActivity : AppCompatActivity() {
                 }
             }
 
-        // opens the map picker screen.
+        // opens the map picker screen, at the saved location if there is one (lab 08).
         findViewById<Button>(R.id.pickLocationButton).setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
+            val lat = selectedLatitude
+            val lng = selectedLongitude
+            if (lat != null && lng != null) {
+                intent.putExtra("latitude", lat)
+                intent.putExtra("longitude", lng)
+            }
             mapPicker.launch(intent)
         }
 
@@ -152,6 +158,15 @@ class PredictionActivity : AppCompatActivity() {
 
             // puts the saved note back in the box.
             noteInput.setText(prediction.note ?: "")
+
+            // puts the saved watched location back on the form.
+            val lat = prediction.watchedLatitude
+            val lng = prediction.watchedLongitude
+            if (lat != null && lng != null) {
+                selectedLatitude = lat
+                selectedLongitude = lng
+                watchLocationText.text = getString(R.string.watch_location, lat, lng)
+            }
 
             if (canEdit) {
                 // the same form is reused to edit the pick.
