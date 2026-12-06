@@ -19,6 +19,7 @@ class PredictionAdapter(
         val matchText: TextView = itemView.findViewById(R.id.historyMatch)
         val pickText: TextView = itemView.findViewById(R.id.historyPick)
         val resultText: TextView = itemView.findViewById(R.id.historyResult)
+        val noteText: TextView = itemView.findViewById(R.id.historyNote)
     }
 
     // creates a card using the item_prediction layout.
@@ -53,6 +54,14 @@ class PredictionAdapter(
             }
 
         holder.pickText.text = context.getString(R.string.history_pick, pickedName)
+
+        // shows the note, or hides the line for older picks without one.
+        if (prediction.note.isNullOrBlank()) {
+            holder.noteText.visibility = View.GONE
+        } else {
+            holder.noteText.visibility = View.VISIBLE
+            holder.noteText.text = context.getString(R.string.history_note, prediction.note)
+        }
 
         val winnerId = match.winnerTeamId
 

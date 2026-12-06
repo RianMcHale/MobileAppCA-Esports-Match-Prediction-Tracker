@@ -45,6 +45,8 @@
     <string name="save_prediction">Save prediction</string>
     <string name="prediction_saved_for">Prediction saved: %1$s</string>
     <string name="update_prediction">Update prediction</string>
+    <string name="prediction_note_hint">Why are you picking this team?</string>
+    <string name="check_values">Please check the entered values.</string>
 
     <!-- history, accuracy, and official result text. -->
     <string name="history_title">Prediction history</string>
@@ -52,6 +54,7 @@
     <string name="no_completed_predictions">No completed predictions yet</string>
     <string name="history_accuracy">%1$d / %2$d correct (%3$.1f%%)</string>
     <string name="history_pick">Your pick: %1$s</string>
+    <string name="history_note">Note: %1$s</string>
     <string name="history_result">Winner: %1$s — %2$s</string>
     <string name="result_pending">Result pending</string>
     <string name="result_correct">Correct</string>
