@@ -46,6 +46,7 @@
     <string name="prediction_saved_for">Prediction saved: %1$s</string>
     <string name="update_prediction">Update prediction</string>
     <string name="prediction_note_hint">Why are you picking this team?</string>
+    <string name="check_values">Please check the entered values.</string>
 
     <!-- history, accuracy, and official result text. -->
     <string name="history_title">Prediction history</string>

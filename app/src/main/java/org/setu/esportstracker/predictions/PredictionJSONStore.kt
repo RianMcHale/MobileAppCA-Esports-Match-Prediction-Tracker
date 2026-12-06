@@ -30,6 +30,9 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
 
     // saves a choice only when its match and team ids are valid.
     override fun save(prediction: Prediction): Boolean {
+        // stops an invalid prediction being written to the file.
+        prediction.validate()
+
         val match = prediction.match
 
         // the prediction must point to the match it carries.
@@ -73,6 +76,9 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
 
     // swaps the picked team on a saved prediction and saves the file.
     override fun update(prediction: Prediction): Boolean {
+        // checks the new values before changing the saved prediction.
+        prediction.validate()
+
         val index = predictions.indexOfFirst { it.matchId == prediction.matchId }
 
         // cannot update a prediction that was never saved.

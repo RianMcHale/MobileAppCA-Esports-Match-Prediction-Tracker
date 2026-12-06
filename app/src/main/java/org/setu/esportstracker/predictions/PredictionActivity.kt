@@ -155,6 +155,18 @@ class PredictionActivity : AppCompatActivity() {
                 note = noteInput.text.toString().trim()
             )
 
+            // validation: shows the message in a toast and stops if a check fails.
+            try {
+                prediction.validate()
+            } catch (e: IllegalArgumentException) {
+                Toast.makeText(
+                    this,
+                    e.message ?: getString(R.string.check_values),
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
+            }
+
             // updates the pick if one exists already, otherwise saves a new one.
             val existing = AppData.predictions.findOne(match.id)
             Timber.d("Saving pick %d for match %d", chosenTeamId, match.id)
