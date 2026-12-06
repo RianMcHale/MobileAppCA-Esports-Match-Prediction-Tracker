@@ -1,18 +1,15 @@
 <resources>
     <!-- app name and home screen text. -->
     <string name="app_name">EsportsPredictionTracker</string>
-    <string name="view_matches">Browse CS2 matches</string>
-    <string name="home_eyebrow">COUNTER-STRIKE 2</string>
     <string name="home_title">Esports Match Tracker</string>
-    <string name="home_intro">Explore CS2 matchups, competitions and scheduled start times.</string>
     <string name="home_card_label">MATCHES</string>
     <string name="home_card_title">Upcoming matches</string>
     <string name="home_card_description">Browse scheduled CS2 matches and predict a winner.</string>
+    <string name="view_matches">Browse CS2 matches</string>
     <string name="view_history">Prediction history</string>
     <string name="view_venue_map">Match venue map</string>
 
     <!-- match list headings, filters, and messages. -->
-    <string name="upcoming_matches_title">Upcoming CS2 matches</string>
     <string name="matches_title">CS2 matches</string>
     <string name="filter_upcoming">Upcoming</string>
     <string name="filter_live">Live</string>
@@ -30,8 +27,13 @@
     <string name="match_teams">%1$s vs %2$s</string>
     <string name="match_game_competition">%1$s | %2$s</string>
     <string name="match_scheduled">Scheduled: %1$s</string>
+    <string name="match_live">Live now</string>
+    <string name="completed_winner">Winner: %1$s</string>
+    <string name="result_unavailable">Result unavailable</string>
     <string name="venue_online">Online · %1$s</string>
     <string name="venue_lan">LAN · %1$s</string>
+    <string name="open_prediction_for_match">Predict %1$s versus %2$s</string>
+    <string name="navigate_home">Back to home</string>
 
     <!-- venue map text. -->
     <string name="venue_map_title">Match venues</string>
@@ -40,11 +42,6 @@
     <string name="venue_map_hint">Tap a pin to see its matches</string>
     <string name="venue_count">%1$d venues, %2$d upcoming matches</string>
     <string name="venue_match_count">%1$d upcoming matches here</string>
-    <string name="match_live">Live now</string>
-    <string name="completed_winner">Winner: %1$s</string>
-    <string name="result_unavailable">Result unavailable</string>
-    <string name="open_prediction_for_match">Predict %1$s versus %2$s</string>
-    <string name="navigate_home">Back to home</string>
 
     <!-- prediction form text. -->
     <string name="prediction_title">Make a prediction</string>
@@ -53,27 +50,34 @@
     <string name="pick_winner">Who will win?</string>
     <string name="pick_one_team">Choose one team before saving.</string>
     <string name="select_team_error">Please select a team.</string>
-    <string name="save_prediction">Save prediction</string>
-    <string name="prediction_saved_for">Prediction saved: %1$s</string>
-    <string name="update_prediction">Update prediction</string>
     <string name="prediction_note_hint">Why are you picking this team?</string>
     <string name="check_values">Please check the entered values.</string>
+    <string name="save_prediction">Save prediction</string>
+    <string name="update_prediction">Update prediction</string>
+    <string name="prediction_saved_for">Prediction saved: %1$s</string>
+
+    <!-- watched location and map picker text. -->
     <string name="pick_watch_location">Pick where you watched</string>
     <string name="no_watch_location">No location picked yet</string>
     <string name="watch_location">Watched at: %1$.4f, %2$.4f</string>
     <string name="watched_here">Watched here</string>
     <string name="use_this_location">Use this location</string>
 
+    <!-- prediction photo text. -->
+    <string name="pick_image">Add a photo</string>
+    <string name="prediction_image">Photo for this prediction</string>
+
     <!-- history, accuracy, and official result text. -->
     <string name="history_title">Prediction history</string>
+    <string name="history_hint">Tap a prediction to change it, or hold it to delete it.</string>
     <string name="no_predictions">No predictions saved yet</string>
     <string name="no_completed_predictions">No completed predictions yet</string>
+    <string name="no_filtered_predictions">No predictions in this filter.</string>
     <string name="history_accuracy">%1$d / %2$d correct (%3$.1f%%)</string>
     <string name="history_pick">Your pick: %1$s</string>
     <string name="history_note">Note: %1$s</string>
     <string name="filter_all">All</string>
     <string name="filter_pending">Pending</string>
-    <string name="no_filtered_predictions">No predictions in this filter.</string>
     <string name="history_result">Winner: %1$s — %2$s</string>
     <string name="result_pending">Result pending</string>
     <string name="result_correct">Correct</string>
@@ -81,7 +85,6 @@
     <string name="checking_results">Checking official results…</string>
     <string name="results_checked">Official results checked</string>
     <string name="results_check_failed">Could not check results. Try opening history again.</string>
-    <string name="history_hint">Tap a prediction to change it, or hold it to delete it.</string>
     <string name="prediction_locked">This match has started, so the pick is locked.</string>
 
     <!-- delete confirmation dialog. -->
@@ -89,6 +92,4 @@
     <string name="delete_prediction_message">Your pick for %1$s vs %2$s will be removed.</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
-    <string name="pick_image">Add a photo</string>
-    <string name="prediction_image">Photo for this prediction</string>
 </resources>
