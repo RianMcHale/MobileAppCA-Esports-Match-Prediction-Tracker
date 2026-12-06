@@ -1,5 +1,6 @@
 package org.setu.esportstracker.predictions
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -9,6 +10,7 @@ import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import androidx.core.view.ViewCompat
@@ -24,6 +26,10 @@ import java.util.Date
 
 // lets the user pick a winner for an upcoming match.
 class PredictionActivity : AppCompatActivity() {
+
+    // the coordinates picked on the map. null until a pin is chosen.
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
 
     // keeps the names used when another activity sends match data here.
     companion object {
@@ -100,6 +106,31 @@ class PredictionActivity : AppCompatActivity() {
         val status = findViewById<TextView>(R.id.predictionStatus)
         val saveButton = findViewById<Button>(R.id.savePredictionButton)
         val noteInput = findViewById<EditText>(R.id.predictionNote)
+        val watchLocationText = findViewById<TextView>(R.id.watchLocationText)
+
+        // waits for the map picker to send back the chosen coordinates (lab 08).
+        val mapPicker =
+            registerForActivityResult(
+                ActivityResultContracts.StartActivityForResult()
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    val data = result.data ?: return@registerForActivityResult
+                    selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                    selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+
+                    watchLocationText.text = getString(
+                        R.string.watch_location,
+                        selectedLatitude,
+                        selectedLongitude
+                    )
+                }
+            }
+
+        // opens the map picker screen.
+        findViewById<Button>(R.id.pickLocationButton).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+            mapPicker.launch(intent)
+        }
 
         // names each radio button after its team.
         teamOneRadio.text = match.teamOneName
