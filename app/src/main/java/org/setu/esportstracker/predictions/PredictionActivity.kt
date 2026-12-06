@@ -199,7 +199,9 @@ class PredictionActivity : AppCompatActivity() {
                 predictedTeamId = chosenTeamId,
                 createdAtUtcMillis = System.currentTimeMillis(),
                 match = match,
-                note = noteInput.text.toString().trim()
+                note = noteInput.text.toString().trim(),
+                watchedLatitude = selectedLatitude,
+                watchedLongitude = selectedLongitude
             )
 
             // validation: shows the message in a toast and stops if a check fails.
