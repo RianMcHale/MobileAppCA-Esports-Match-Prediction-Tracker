@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.tabs.TabLayout
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -24,6 +25,12 @@ class VenueMapActivity : AppCompatActivity() {
     private lateinit var venueTitle: TextView
     private lateinit var venueDetails: TextView
     private lateinit var matchesList: RecyclerView
+
+    // every upcoming match, kept so the filter tabs can redraw the pins without downloading again.
+    private var allMatches: List<EsportsMatch> = emptyList()
+
+    // the selected filter tab: 0 all, 1 lan, 2 online.
+    private var filterPosition = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +61,21 @@ class VenueMapActivity : AppCompatActivity() {
         mapView.controller.setZoom(2.0)
         mapView.controller.setCenter(GeoPoint(30.0, 0.0))
 
+        // redraws the pins when a filter tab is picked.
+        val tabs = findViewById<TabLayout>(R.id.venueTabs)
+        tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                filterPosition = tab.position
+                showMarkers()
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {
+            }
+
+            override fun onTabReselected(tab: TabLayout.Tab) {
+            }
+        })
+
         loadMatches()
     }
 
@@ -72,7 +94,8 @@ class VenueMapActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread
-                    showMarkers(matches)
+                    allMatches = matches
+                    showMarkers()
                 }
             } catch (error: Exception) {
                 Timber.e(error, "Could not load matches for the venue map")
@@ -86,7 +109,18 @@ class VenueMapActivity : AppCompatActivity() {
     }
 
     // groups the matches by venue and adds one marker for each venue.
-    private fun showMarkers(matches: List<EsportsMatch>) {
+    private fun showMarkers() {
+        // keeps only lan or online matches when that tab is picked.
+        val matches = when (filterPosition) {
+            1 -> allMatches.filter { !it.online }
+            2 -> allMatches.filter { it.online }
+            else -> allMatches
+        }
+
+        // removes the old pins and clears the panel before adding the new ones.
+        mapView.overlays.removeAll { it is Marker }
+        matchesList.adapter = null
+
         // for example "Europe" -> every upcoming match being played online in europe.
         val venues = matches.groupBy { Venue.name(it) }
 

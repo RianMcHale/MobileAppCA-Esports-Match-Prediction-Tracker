@@ -35,6 +35,8 @@
 
     <!-- venue map text. -->
     <string name="venue_map_title">Match venues</string>
+    <string name="filter_lan">LAN</string>
+    <string name="filter_online">Online</string>
     <string name="venue_map_hint">Tap a pin to see its matches</string>
     <string name="venue_count">%1$d venues, %2$d upcoming matches</string>
     <string name="venue_match_count">%1$d upcoming matches here</string>
