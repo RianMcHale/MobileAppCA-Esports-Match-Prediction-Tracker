@@ -47,6 +47,24 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="15sp" />
 
+            <!-- where the match is played, like "LAN · Sweden" or "Online · Europe". -->
+            <TextView
+                android:id="@+id/predictionVenue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp" />
+
+            <!-- when the match starts, in the phone's local time. -->
+            <TextView
+                android:id="@+id/predictionTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp" />
+
             <!-- groups the two team choices and save button. -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -122,6 +140,25 @@
                         android:importantForAutofill="no"
                         android:inputType="textMultiLine|textCapSentences"
                         android:minHeight="48dp" />
+
+                    <!-- opens the map picker to choose where the match was watched. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/pickLocationButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/pick_watch_location"
+                        app:cornerRadius="12dp" />
+
+                    <!-- shows the picked coordinates. -->
+                    <TextView
+                        android:id="@+id/watchLocationText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/no_watch_location"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <!-- saves the selected prediction. -->
                     <com.google.android.material.button.MaterialButton

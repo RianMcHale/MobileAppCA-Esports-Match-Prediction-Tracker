@@ -20,6 +20,7 @@ class PredictionAdapter(
         val pickText: TextView = itemView.findViewById(R.id.historyPick)
         val resultText: TextView = itemView.findViewById(R.id.historyResult)
         val noteText: TextView = itemView.findViewById(R.id.historyNote)
+        val watchedText: TextView = itemView.findViewById(R.id.historyWatched)
     }
 
     // creates a card using the item_prediction layout.
@@ -61,6 +62,16 @@ class PredictionAdapter(
         } else {
             holder.noteText.visibility = View.VISIBLE
             holder.noteText.text = context.getString(R.string.history_note, prediction.note)
+        }
+
+        // shows the watched coordinates, or hides the line if none were picked.
+        val lat = prediction.watchedLatitude
+        val lng = prediction.watchedLongitude
+        if (lat == null || lng == null) {
+            holder.watchedText.visibility = View.GONE
+        } else {
+            holder.watchedText.visibility = View.VISIBLE
+            holder.watchedText.text = context.getString(R.string.watch_location, lat, lng)
         }
 
         val winnerId = match.winnerTeamId

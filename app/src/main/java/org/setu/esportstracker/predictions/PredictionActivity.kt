@@ -1,5 +1,6 @@
 package org.setu.esportstracker.predictions
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -9,6 +10,7 @@ import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import androidx.core.view.ViewCompat
@@ -17,10 +19,17 @@ import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.EsportsMatch
+import org.setu.esportstracker.matches.Venue
 import timber.log.Timber
+import java.text.DateFormat
+import java.util.Date
 
 // lets the user pick a winner for an upcoming match.
 class PredictionActivity : AppCompatActivity() {
+
+    // the coordinates picked on the map. null until a pin is chosen.
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
 
     // keeps the names used when another activity sends match data here.
     companion object {
@@ -76,6 +85,19 @@ class PredictionActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.predictionCompetition).text =
             getString(R.string.match_game_competition, match.game, match.competition)
 
+        // shows the venue the same way as the match cards.
+        findViewById<TextView>(R.id.predictionVenue).text = if (match.online) {
+            getString(R.string.venue_online, Venue.name(match))
+        } else {
+            getString(R.string.venue_lan, Venue.name(match))
+        }
+
+        // shows the start time in the phone's own time zone.
+        val localTime = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+            .format(Date(match.startTimeUtcMillis))
+        findViewById<TextView>(R.id.predictionTime).text =
+            getString(R.string.match_scheduled, localTime)
+
         // finds the inputs, error message, save button, and saved status.
         val teamOneRadio = findViewById<RadioButton>(R.id.teamOneRadio)
         val teamTwoRadio = findViewById<RadioButton>(R.id.teamTwoRadio)
@@ -84,6 +106,37 @@ class PredictionActivity : AppCompatActivity() {
         val status = findViewById<TextView>(R.id.predictionStatus)
         val saveButton = findViewById<Button>(R.id.savePredictionButton)
         val noteInput = findViewById<EditText>(R.id.predictionNote)
+        val watchLocationText = findViewById<TextView>(R.id.watchLocationText)
+
+        // waits for the map picker to send back the chosen coordinates (lab 08).
+        val mapPicker =
+            registerForActivityResult(
+                ActivityResultContracts.StartActivityForResult()
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    val data = result.data ?: return@registerForActivityResult
+                    selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                    selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+
+                    watchLocationText.text = getString(
+                        R.string.watch_location,
+                        selectedLatitude,
+                        selectedLongitude
+                    )
+                }
+            }
+
+        // opens the map picker screen, at the saved location if there is one (lab 08).
+        findViewById<Button>(R.id.pickLocationButton).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+            val lat = selectedLatitude
+            val lng = selectedLongitude
+            if (lat != null && lng != null) {
+                intent.putExtra("latitude", lat)
+                intent.putExtra("longitude", lng)
+            }
+            mapPicker.launch(intent)
+        }
 
         // names each radio button after its team.
         teamOneRadio.text = match.teamOneName
@@ -105,6 +158,15 @@ class PredictionActivity : AppCompatActivity() {
 
             // puts the saved note back in the box.
             noteInput.setText(prediction.note ?: "")
+
+            // puts the saved watched location back on the form.
+            val lat = prediction.watchedLatitude
+            val lng = prediction.watchedLongitude
+            if (lat != null && lng != null) {
+                selectedLatitude = lat
+                selectedLongitude = lng
+                watchLocationText.text = getString(R.string.watch_location, lat, lng)
+            }
 
             if (canEdit) {
                 // the same form is reused to edit the pick.
@@ -152,7 +214,9 @@ class PredictionActivity : AppCompatActivity() {
                 predictedTeamId = chosenTeamId,
                 createdAtUtcMillis = System.currentTimeMillis(),
                 match = match,
-                note = noteInput.text.toString().trim()
+                note = noteInput.text.toString().trim(),
+                watchedLatitude = selectedLatitude,
+                watchedLongitude = selectedLongitude
             )
 
             // validation: shows the message in a toast and stops if a check fails.

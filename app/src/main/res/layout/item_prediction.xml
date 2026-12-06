@@ -44,6 +44,14 @@
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textStyle="italic" />
 
+        <!-- where the user watched the match. -->
+        <TextView
+            android:id="@+id/historyWatched"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
         <!-- pending, correct, or incorrect result. -->
         <TextView
             android:id="@+id/historyResult"

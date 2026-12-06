@@ -58,6 +58,11 @@
     <string name="update_prediction">Update prediction</string>
     <string name="prediction_note_hint">Why are you picking this team?</string>
     <string name="check_values">Please check the entered values.</string>
+    <string name="pick_watch_location">Pick where you watched</string>
+    <string name="no_watch_location">No location picked yet</string>
+    <string name="watch_location">Watched at: %1$.4f, %2$.4f</string>
+    <string name="watched_here">Watched here</string>
+    <string name="use_this_location">Use this location</string>
 
     <!-- history, accuracy, and official result text. -->
     <string name="history_title">Prediction history</string>

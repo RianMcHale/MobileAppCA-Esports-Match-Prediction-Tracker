@@ -16,6 +16,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EsportsPredictionTracker">
 
+        <!-- declares the map used to pick where a match was watched. -->
+        <activity
+            android:name=".predictions.MapPickerActivity"
+            android:exported="false" />
+
         <!-- declares the world map of match venues. -->
         <activity
             android:name=".matches.VenueMapActivity"
