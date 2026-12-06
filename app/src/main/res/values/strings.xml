@@ -55,6 +55,9 @@
     <string name="history_accuracy">%1$d / %2$d correct (%3$.1f%%)</string>
     <string name="history_pick">Your pick: %1$s</string>
     <string name="history_note">Note: %1$s</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pending">Pending</string>
+    <string name="no_filtered_predictions">No predictions in this filter.</string>
     <string name="history_result">Winner: %1$s — %2$s</string>
     <string name="result_pending">Result pending</string>
     <string name="result_correct">Correct</string>

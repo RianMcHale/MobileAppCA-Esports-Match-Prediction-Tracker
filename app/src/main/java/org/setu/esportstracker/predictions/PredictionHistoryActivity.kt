@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.tabs.TabLayout
 import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
@@ -24,6 +25,9 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
     // the adapter fills the recyclerview with prediction cards.
     private lateinit var adapter: PredictionAdapter
+
+    // the selected filter tab: 0 all, 1 correct, 2 incorrect, 3 pending.
+    private var filterPosition = 0
 
     // creates the history screen and toolbar.
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -69,6 +73,38 @@ class PredictionHistoryActivity : AppCompatActivity() {
         )
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
+
+        // redraws the list when a filter tab is picked.
+        val tabs = findViewById<TabLayout>(R.id.historyTabs)
+        tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                filterPosition = tab.position
+                showHistory()
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {
+            }
+
+            override fun onTabReselected(tab: TabLayout.Tab) {
+            }
+        })
+    }
+
+    // keeps only the predictions that match the selected tab.
+    private fun filterPredictions(predictions: List<Prediction>): List<Prediction> {
+        return when (filterPosition) {
+            // correct: a winner is known and it is the team that was picked.
+            1 -> predictions.filter {
+                it.match.winnerTeamId != null && it.match.winnerTeamId == it.predictedTeamId
+            }
+            // incorrect: a winner is known but it is the other team.
+            2 -> predictions.filter {
+                it.match.winnerTeamId != null && it.match.winnerTeamId != it.predictedTeamId
+            }
+            // pending: no winner yet.
+            3 -> predictions.filter { it.match.winnerTeamId == null }
+            else -> predictions
+        }
     }
 
     // redraws history and checks for new results when this screen opens.
@@ -101,12 +137,19 @@ class PredictionHistoryActivity : AppCompatActivity() {
             )
         }
 
-        // shows the empty message only when no predictions exist.
-        emptyMessage.visibility =
-            if (predictions.isEmpty()) View.VISIBLE else View.GONE
+        // the accuracy above uses every prediction, the list below only the filtered ones.
+        val shown = filterPredictions(predictions)
+
+        // picks the right empty message for no predictions at all or an empty filter.
+        if (predictions.isEmpty()) {
+            emptyMessage.setText(R.string.no_predictions)
+        } else {
+            emptyMessage.setText(R.string.no_filtered_predictions)
+        }
+        emptyMessage.visibility = if (shown.isEmpty()) View.VISIBLE else View.GONE
 
         // gives the adapter the latest list so the cards are redrawn.
-        adapter.updatePredictions(predictions)
+        adapter.updatePredictions(shown)
     }
 
     // opens the form for an upcoming match, the same way the match list does.
