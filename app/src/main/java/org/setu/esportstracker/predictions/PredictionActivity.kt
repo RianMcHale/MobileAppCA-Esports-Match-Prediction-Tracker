@@ -16,6 +16,7 @@ import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.EsportsMatch
+import timber.log.Timber
 
 // lets the user pick a winner for an upcoming match.
 class PredictionActivity : AppCompatActivity() {
@@ -149,6 +150,7 @@ class PredictionActivity : AppCompatActivity() {
 
             // updates the pick if one exists already, otherwise saves a new one.
             val existing = AppData.predictions.findOne(match.id)
+            Timber.d("Saving pick %d for match %d", chosenTeamId, match.id)
             val saved = if (existing != null) {
                 AppData.predictions.update(prediction)
             } else {

@@ -2,7 +2,6 @@ package org.setu.esportstracker.predictions
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
@@ -18,6 +17,7 @@ import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.PandaScoreResultService
+import timber.log.Timber
 
 // shows saved picks, official winners, and prediction accuracy.
 class PredictionHistoryActivity : AppCompatActivity() {
@@ -112,6 +112,7 @@ class PredictionHistoryActivity : AppCompatActivity() {
     // opens the form for an upcoming match, the same way the match list does.
     private fun editPrediction(prediction: Prediction) {
         val match = prediction.match
+        Timber.d("Editing prediction for match %d", match.id)
 
         // a started or finished match cannot be changed.
         if (match.winnerTeamId != null ||
@@ -141,6 +142,8 @@ class PredictionHistoryActivity : AppCompatActivity() {
                 )
             )
             .setPositiveButton(R.string.delete) { _, _ ->
+                Timber.d("Deleting prediction for match %d", prediction.matchId)
+
                 // removes it from the json file, then redraws the list.
                 AppData.predictions.delete(prediction.matchId)
                 showHistory()
@@ -197,11 +200,7 @@ class PredictionHistoryActivity : AppCompatActivity() {
                 }
             } catch (error: Exception) {
                 // keeps api failure details in logcat.
-                Log.e(
-                    "PredictionHistory",
-                    "Could not check official results",
-                    error
-                )
+                Timber.e(error, "Could not check official results")
 
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread

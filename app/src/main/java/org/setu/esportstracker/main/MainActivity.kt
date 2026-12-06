@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import org.setu.esportstracker.R
 import org.setu.esportstracker.matches.MatchListActivity
 import org.setu.esportstracker.predictions.PredictionHistoryActivity
+import timber.log.Timber
 
 // shows the home screen and its navigation buttons.
 class MainActivity : AppCompatActivity() {
@@ -22,8 +23,14 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        // starts timber once so the other screens can log to logcat.
+        if (Timber.treeCount == 0) {
+            Timber.plant(Timber.DebugTree())
+        }
+
         // loads the saved predictions json file so every screen can use it.
         AppData.initialize(this)
+        Timber.i("App started, %d predictions loaded", AppData.predictions.findAll().size)
 
         // adds space so the status and navigation bars do not cover the content.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->

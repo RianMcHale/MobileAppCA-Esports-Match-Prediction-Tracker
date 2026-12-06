@@ -2,7 +2,6 @@ package org.setu.esportstracker.matches
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -16,6 +15,7 @@ import com.google.android.material.tabs.TabLayout
 import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
 import org.setu.esportstracker.predictions.PredictionActivity
+import timber.log.Timber
 
 // shows upcoming, live, or completed cs2 matches.
 class MatchListActivity : AppCompatActivity() {
@@ -159,11 +159,7 @@ class MatchListActivity : AppCompatActivity() {
                 }
             } catch (error: Exception) {
                 // records the real error in logcat for debugging.
-                Log.e(
-                    "MatchListActivity",
-                    "Could not load PandaScore matches",
-                    error
-                )
+                Timber.e(error, "Could not load PandaScore matches")
 
                 runOnUiThread {
                     // do not show an error from an old tab over the new one.
