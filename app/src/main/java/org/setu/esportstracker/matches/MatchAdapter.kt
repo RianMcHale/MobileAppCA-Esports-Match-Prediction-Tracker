@@ -22,6 +22,8 @@ class MatchAdapter(
         val teamsText: TextView = itemView.findViewById(R.id.teamsText)
         val competitionText: TextView =
             itemView.findViewById(R.id.competitionText)
+        val venueText: TextView =
+            itemView.findViewById(R.id.venueText)
         val scheduledText: TextView =
             itemView.findViewById(R.id.scheduledText)
         val statusText: TextView =
@@ -56,6 +58,13 @@ class MatchAdapter(
             match.game,
             match.competition
         )
+
+        // shows where the match is played, for example "LAN · Sweden" or "Online · Europe".
+        holder.venueText.text = if (match.online) {
+            context.getString(R.string.venue_online, Venue.name(match))
+        } else {
+            context.getString(R.string.venue_lan, Venue.name(match))
+        }
 
         // turns the stored utc time into the device's local date and time.
         val localTime = DateFormat.getDateTimeInstance(

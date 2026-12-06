@@ -29,6 +29,8 @@
     <string name="match_teams">%1$s vs %2$s</string>
     <string name="match_game_competition">%1$s | %2$s</string>
     <string name="match_scheduled">Scheduled: %1$s</string>
+    <string name="venue_online">Online · %1$s</string>
+    <string name="venue_lan">LAN · %1$s</string>
     <string name="match_live">Live now</string>
     <string name="completed_winner">Winner: %1$s</string>
     <string name="result_unavailable">Result unavailable</string>
