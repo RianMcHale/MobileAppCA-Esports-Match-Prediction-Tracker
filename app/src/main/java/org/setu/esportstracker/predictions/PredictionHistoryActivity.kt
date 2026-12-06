@@ -3,12 +3,13 @@ package org.setu.esportstracker.predictions
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
@@ -17,6 +18,9 @@ import org.setu.esportstracker.matches.PandaScoreResultService
 
 // shows saved picks, official winners, and prediction accuracy.
 class PredictionHistoryActivity : AppCompatActivity() {
+
+    // the adapter fills the recyclerview with prediction cards.
+    private lateinit var adapter: PredictionAdapter
 
     // creates the history screen and toolbar.
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +45,12 @@ class PredictionHistoryActivity : AppCompatActivity() {
             setDisplayHomeAsUpEnabled(true)
             setHomeActionContentDescription(R.string.navigate_home)
         }
+
+        // sets up the list with an empty adapter until onResume loads the data.
+        val recyclerView = findViewById<RecyclerView>(R.id.historyRecyclerView)
+        adapter = PredictionAdapter(emptyList())
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = adapter
     }
 
     // redraws history and checks for new results when this screen opens.
@@ -60,7 +70,6 @@ class PredictionHistoryActivity : AppCompatActivity() {
         val summary = PredictionAccuracy.calculate(predictions)
         val summaryText = findViewById<TextView>(R.id.historySummary)
         val emptyMessage = findViewById<TextView>(R.id.historyEmptyMessage)
-        val historyList = findViewById<LinearLayout>(R.id.historyList)
 
         // avoids showing a percentage when no match has a winner.
         summaryText.text = if (summary.evaluated == 0) {
@@ -78,63 +87,8 @@ class PredictionHistoryActivity : AppCompatActivity() {
         emptyMessage.visibility =
             if (predictions.isEmpty()) View.VISIBLE else View.GONE
 
-        // removes old cards before drawing the latest details.
-        historyList.removeAllViews()
-
-        for (prediction in predictions) {
-            val match = prediction.match
-            val card = layoutInflater.inflate(
-                R.layout.item_prediction,
-                historyList,
-                false
-            )
-
-            // converts the chosen team id back to its display name.
-            val pickedName =
-                if (prediction.predictedTeamId == match.teamOneId) {
-                    match.teamOneName
-                } else {
-                    match.teamTwoName
-                }
-
-            card.findViewById<TextView>(R.id.historyMatch).text =
-                getString(
-                    R.string.match_teams,
-                    match.teamOneName,
-                    match.teamTwoName
-                )
-
-            card.findViewById<TextView>(R.id.historyPick).text =
-                getString(R.string.history_pick, pickedName)
-
-            val winnerId = match.winnerTeamId
-
-            // an unknown winner means the prediction is still pending.
-            val resultText = if (winnerId == null) {
-                getString(R.string.result_pending)
-            } else {
-                // looks up the official winner's name.
-                val winnerName =
-                    if (winnerId == match.teamOneId) {
-                        match.teamOneName
-                    } else {
-                        match.teamTwoName
-                    }
-
-                // compares the user's team id with the winning team id.
-                val verdict =
-                    if (prediction.predictedTeamId == winnerId) {
-                        getString(R.string.result_correct)
-                    } else {
-                        getString(R.string.result_incorrect)
-                    }
-
-                getString(R.string.history_result, winnerName, verdict)
-            }
-
-            card.findViewById<TextView>(R.id.historyResult).text = resultText
-            historyList.addView(card)
-        }
+        // gives the adapter the latest list so the cards are redrawn.
+        adapter.updatePredictions(predictions)
     }
 
     // prevents a second result check starting before the first one finishes.
