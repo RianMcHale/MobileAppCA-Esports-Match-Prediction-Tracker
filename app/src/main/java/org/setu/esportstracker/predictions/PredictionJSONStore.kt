@@ -86,7 +86,8 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
         ) return false
 
         predictions[index] = predictions[index].copy(
-            predictedTeamId = prediction.predictedTeamId
+            predictedTeamId = prediction.predictedTeamId,
+            note = prediction.note
         )
         save()
         Timber.d("Updated prediction for match %d", prediction.matchId)

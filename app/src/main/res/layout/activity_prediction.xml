@@ -112,6 +112,17 @@
                         android:textColor="?attr/colorError"
                         android:visibility="gone" />
 
+                    <!-- the user writes why they picked this team. -->
+                    <EditText
+                        android:id="@+id/predictionNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="@string/prediction_note_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minHeight="48dp" />
+
                     <!-- saves the selected prediction. -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/savePredictionButton"

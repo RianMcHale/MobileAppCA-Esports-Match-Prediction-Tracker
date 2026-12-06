@@ -3,6 +3,7 @@ package org.setu.esportstracker.predictions
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -82,6 +83,7 @@ class PredictionActivity : AppCompatActivity() {
         val selectionError = findViewById<TextView>(R.id.selectionError)
         val status = findViewById<TextView>(R.id.predictionStatus)
         val saveButton = findViewById<Button>(R.id.savePredictionButton)
+        val noteInput = findViewById<EditText>(R.id.predictionNote)
 
         // names each radio button after its team.
         teamOneRadio.text = match.teamOneName
@@ -101,6 +103,9 @@ class PredictionActivity : AppCompatActivity() {
                 if (choseTeamOne) R.id.teamOneRadio else R.id.teamTwoRadio
             )
 
+            // puts the saved note back in the box.
+            noteInput.setText(prediction.note ?: "")
+
             if (canEdit) {
                 // the same form is reused to edit the pick.
                 saveButton.setText(R.string.update_prediction)
@@ -108,6 +113,7 @@ class PredictionActivity : AppCompatActivity() {
                 // locks the choices and save button once the match has started.
                 teamOneRadio.isEnabled = false
                 teamTwoRadio.isEnabled = false
+                noteInput.isEnabled = false
                 saveButton.isEnabled = false
             }
 
@@ -145,7 +151,8 @@ class PredictionActivity : AppCompatActivity() {
                 matchId = match.id,
                 predictedTeamId = chosenTeamId,
                 createdAtUtcMillis = System.currentTimeMillis(),
-                match = match
+                match = match,
+                note = noteInput.text.toString().trim()
             )
 
             // updates the pick if one exists already, otherwise saves a new one.
