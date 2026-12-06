@@ -1,9 +1,11 @@
 package org.setu.esportstracker.predictions
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -53,8 +55,9 @@ class PredictionHistoryActivity : AppCompatActivity() {
             predictions = emptyList(),
             listener = object : PredictionListener {
 
-                // editing a pick is added in the next step.
+                // a tap opens the prediction form so the pick can be changed.
                 override fun onPredictionClick(prediction: Prediction) {
+                    editPrediction(prediction)
                 }
 
                 // a long press asks before deleting.
@@ -104,6 +107,24 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
         // gives the adapter the latest list so the cards are redrawn.
         adapter.updatePredictions(predictions)
+    }
+
+    // opens the form for an upcoming match, the same way the match list does.
+    private fun editPrediction(prediction: Prediction) {
+        val match = prediction.match
+
+        // a started or finished match cannot be changed.
+        if (match.winnerTeamId != null ||
+            match.startTimeUtcMillis <= System.currentTimeMillis()
+        ) {
+            Toast.makeText(this, R.string.prediction_locked, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val intent = Intent(this, PredictionActivity::class.java)
+        intent.putExtra(PredictionActivity.EXTRA_MATCH_ID, match.id)
+        intent.putExtra(PredictionActivity.EXTRA_MATCH, match)
+        startActivity(intent)
     }
 
     // shows a dialog so a prediction is not deleted by accident.

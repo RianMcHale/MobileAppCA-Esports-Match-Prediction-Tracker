@@ -14,6 +14,9 @@ interface PredictionStore {
     // adds an official winner to a saved prediction.
     fun applyOfficialResult(matchId: Long, winnerTeamId: Long): Boolean
 
+    // changes the picked team on an existing prediction.
+    fun update(prediction: Prediction): Boolean
+
     // removes the prediction for a match.
     fun delete(matchId: Long): Boolean
 }

@@ -69,6 +69,27 @@ class PredictionJSONStore(private val file: File) : PredictionStore {
         return true
     }
 
+    // swaps the picked team on a saved prediction and saves the file.
+    override fun update(prediction: Prediction): Boolean {
+        val index = predictions.indexOfFirst { it.matchId == prediction.matchId }
+
+        // cannot update a prediction that was never saved.
+        if (index == -1) return false
+
+        val match = predictions[index].match
+
+        // the new pick must still be one of the two teams.
+        if (prediction.predictedTeamId != match.teamOneId &&
+            prediction.predictedTeamId != match.teamTwoId
+        ) return false
+
+        predictions[index] = predictions[index].copy(
+            predictedTeamId = prediction.predictedTeamId
+        )
+        save()
+        return true
+    }
+
     // removes a prediction and saves the file again.
     override fun delete(matchId: Long): Boolean {
         val removed = predictions.removeIf { it.matchId == matchId }
