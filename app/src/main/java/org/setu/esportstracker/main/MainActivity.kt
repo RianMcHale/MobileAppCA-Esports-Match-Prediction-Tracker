@@ -22,6 +22,9 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        // loads the saved predictions json file so every screen can use it.
+        AppData.initialize(this)
+
         // adds space so the status and navigation bars do not cover the content.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.BuildConfig
 import org.setu.esportstracker.R
+import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.PandaScoreResultService
 
 // shows saved picks, official winners, and prediction accuracy.
@@ -49,10 +50,10 @@ class PredictionHistoryActivity : AppCompatActivity() {
         refreshOfficialResults()
     }
 
-    // fills the screen using predictions currently held in memory.
+    // fills the screen using the predictions loaded from the json file.
     private fun showHistory() {
         // newest picks appear first.
-        val predictions = InMemoryPredictionStore.findAll()
+        val predictions = AppData.predictions.findAll()
             .sortedByDescending { it.createdAtUtcMillis }
 
         // pending matches are left out of the accuracy total.
@@ -143,7 +144,7 @@ class PredictionHistoryActivity : AppCompatActivity() {
     private fun refreshOfficialResults() {
         if (checkingResults) return
 
-        val predictions = InMemoryPredictionStore.findAll()
+        val predictions = AppData.predictions.findAll()
         if (predictions.isEmpty()) return
 
         val syncStatus = findViewById<TextView>(R.id.historySyncStatus)
@@ -172,7 +173,7 @@ class PredictionHistoryActivity : AppCompatActivity() {
 
                     // the store checks that each winner belongs to that match.
                     for ((matchId, winnerTeamId) in winners) {
-                        InMemoryPredictionStore.applyOfficialResult(
+                        AppData.predictions.applyOfficialResult(
                             matchId,
                             winnerTeamId
                         )

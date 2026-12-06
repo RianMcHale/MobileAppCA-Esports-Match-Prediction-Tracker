@@ -14,6 +14,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.R
+import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.EsportsMatch
 
 // lets the user pick a winner for an upcoming match.
@@ -111,7 +112,7 @@ class PredictionActivity : AppCompatActivity() {
         }
 
         // restores a pick if the user already predicted this match.
-        InMemoryPredictionStore.findOne(match.id)?.let {
+        AppData.predictions.findOne(match.id)?.let {
             showSavedPrediction(it)
         }
 
@@ -138,10 +139,10 @@ class PredictionActivity : AppCompatActivity() {
             )
 
             // shows the saved pick, or the existing pick if save was rejected.
-            if (InMemoryPredictionStore.save(prediction)) {
+            if (AppData.predictions.save(prediction)) {
                 showSavedPrediction(prediction)
             } else {
-                InMemoryPredictionStore.findOne(match.id)?.let {
+                AppData.predictions.findOne(match.id)?.let {
                     showSavedPrediction(it)
                 }
             }

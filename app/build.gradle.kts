@@ -82,4 +82,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     implementation(libs.androidx.recyclerview)
+
+    // gson turns predictions into json text and back again.
+    implementation(libs.gson)
 }
