@@ -47,6 +47,24 @@
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="15sp" />
 
+            <!-- where the match is played, like "LAN · Sweden" or "Online · Europe". -->
+            <TextView
+                android:id="@+id/predictionVenue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp" />
+
+            <!-- when the match starts, in the phone's local time. -->
+            <TextView
+                android:id="@+id/predictionTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp" />
+
             <!-- groups the two team choices and save button. -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

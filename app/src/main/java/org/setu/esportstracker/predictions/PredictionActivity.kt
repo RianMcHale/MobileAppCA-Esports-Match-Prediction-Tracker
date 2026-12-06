@@ -17,7 +17,10 @@ import com.google.android.material.appbar.MaterialToolbar
 import org.setu.esportstracker.R
 import org.setu.esportstracker.main.AppData
 import org.setu.esportstracker.matches.EsportsMatch
+import org.setu.esportstracker.matches.Venue
 import timber.log.Timber
+import java.text.DateFormat
+import java.util.Date
 
 // lets the user pick a winner for an upcoming match.
 class PredictionActivity : AppCompatActivity() {
@@ -75,6 +78,19 @@ class PredictionActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.predictionCompetition).text =
             getString(R.string.match_game_competition, match.game, match.competition)
+
+        // shows the venue the same way as the match cards.
+        findViewById<TextView>(R.id.predictionVenue).text = if (match.online) {
+            getString(R.string.venue_online, Venue.name(match))
+        } else {
+            getString(R.string.venue_lan, Venue.name(match))
+        }
+
+        // shows the start time in the phone's own time zone.
+        val localTime = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+            .format(Date(match.startTimeUtcMillis))
+        findViewById<TextView>(R.id.predictionTime).text =
+            getString(R.string.match_scheduled, localTime)
 
         // finds the inputs, error message, save button, and saved status.
         val teamOneRadio = findViewById<RadioButton>(R.id.teamOneRadio)
