@@ -2,7 +2,9 @@ package org.setu.esportstracker.predictions
 
 import android.view.LayoutInflater
 import android.view.View
+import android.net.Uri
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.esportstracker.R
@@ -21,6 +23,7 @@ class PredictionAdapter(
         val resultText: TextView = itemView.findViewById(R.id.historyResult)
         val noteText: TextView = itemView.findViewById(R.id.historyNote)
         val watchedText: TextView = itemView.findViewById(R.id.historyWatched)
+        val imageView: ImageView = itemView.findViewById(R.id.historyImage)
     }
 
     // creates a card using the item_prediction layout.
@@ -72,6 +75,15 @@ class PredictionAdapter(
         } else {
             holder.watchedText.visibility = View.VISIBLE
             holder.watchedText.text = context.getString(R.string.watch_location, lat, lng)
+        }
+
+        // shows the saved photo, or hides it if none was picked (lab 07).
+        val imageUri = prediction.imageUri?.let { Uri.parse(it) }
+        if (imageUri != null) {
+            holder.imageView.visibility = View.VISIBLE
+            holder.imageView.setImageURI(imageUri)
+        } else {
+            holder.imageView.visibility = View.GONE
         }
 
         val winnerId = match.winnerTeamId

@@ -1,10 +1,12 @@
 package org.setu.esportstracker.predictions
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -30,6 +32,10 @@ class PredictionActivity : AppCompatActivity() {
     // the coordinates picked on the map. null until a pin is chosen.
     private var selectedLatitude: Double? = null
     private var selectedLongitude: Double? = null
+
+    // the photo picked for this prediction (lab 07).
+    private lateinit var imagePreview: ImageView
+    private var selectedImageUri: Uri? = null
 
     // keeps the names used when another activity sends match data here.
     companion object {
@@ -138,6 +144,29 @@ class PredictionActivity : AppCompatActivity() {
             mapPicker.launch(intent)
         }
 
+        // opens the phone's file picker and shows the chosen photo (lab 07).
+        imagePreview = findViewById(R.id.predictionImage)
+        val imagePicker =
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri != null) {
+                    // keeps access to the photo after the app restarts, when supported.
+                    try {
+                        contentResolver.takePersistableUriPermission(
+                            uri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        )
+                    } catch (_: SecurityException) {
+                        // some providers may not grant persistable access.
+                    }
+
+                    selectedImageUri = uri
+                    imagePreview.setImageURI(uri)
+                }
+            }
+        findViewById<Button>(R.id.imagePickButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
+
         // names each radio button after its team.
         teamOneRadio.text = match.teamOneName
         teamTwoRadio.text = match.teamTwoName
@@ -158,6 +187,14 @@ class PredictionActivity : AppCompatActivity() {
 
             // puts the saved note back in the box.
             noteInput.setText(prediction.note ?: "")
+
+            // puts the saved photo back in the preview (lab 07).
+            selectedImageUri = prediction.imageUri?.let { Uri.parse(it) }
+            if (selectedImageUri != null) {
+                imagePreview.setImageURI(selectedImageUri)
+            } else {
+                imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+            }
 
             // puts the saved watched location back on the form.
             val lat = prediction.watchedLatitude
@@ -216,7 +253,8 @@ class PredictionActivity : AppCompatActivity() {
                 match = match,
                 note = noteInput.text.toString().trim(),
                 watchedLatitude = selectedLatitude,
-                watchedLongitude = selectedLongitude
+                watchedLongitude = selectedLongitude,
+                imageUri = selectedImageUri?.toString()
             )
 
             // validation: shows the message in a toast and stops if a check fails.
