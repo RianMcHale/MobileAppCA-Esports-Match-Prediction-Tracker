@@ -16,6 +16,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EsportsPredictionTracker">
 
+        <!-- declares the world map of match venues. -->
+        <activity
+            android:name=".matches.VenueMapActivity"
+            android:exported="false"
+            android:parentActivityName=".main.MainActivity" />
+
         <!-- declares the saved prediction screen. -->
         <activity
             android:name=".predictions.PredictionHistoryActivity"

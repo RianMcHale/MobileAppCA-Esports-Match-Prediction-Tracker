@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.setu.esportstracker.R
 import org.setu.esportstracker.matches.MatchListActivity
+import org.setu.esportstracker.matches.VenueMapActivity
 import org.setu.esportstracker.predictions.PredictionHistoryActivity
 import timber.log.Timber
 
@@ -47,6 +48,11 @@ class MainActivity : AppCompatActivity() {
         // opens saved predictions when its button is pressed.
         findViewById<Button>(R.id.viewHistoryButton).setOnClickListener {
             startActivity(Intent(this, PredictionHistoryActivity::class.java))
+        }
+
+        // opens the venue map when its button is pressed.
+        findViewById<Button>(R.id.viewMapButton).setOnClickListener {
+            startActivity(Intent(this, VenueMapActivity::class.java))
         }
     }
 }

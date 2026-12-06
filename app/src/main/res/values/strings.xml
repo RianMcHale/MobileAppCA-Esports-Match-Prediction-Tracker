@@ -9,6 +9,7 @@
     <string name="home_card_title">Upcoming matches</string>
     <string name="home_card_description">Browse scheduled CS2 matches and predict a winner.</string>
     <string name="view_history">Prediction history</string>
+    <string name="view_venue_map">Match venue map</string>
 
     <!-- match list headings, filters, and messages. -->
     <string name="upcoming_matches_title">Upcoming CS2 matches</string>
@@ -31,6 +32,12 @@
     <string name="match_scheduled">Scheduled: %1$s</string>
     <string name="venue_online">Online · %1$s</string>
     <string name="venue_lan">LAN · %1$s</string>
+
+    <!-- venue map text. -->
+    <string name="venue_map_title">Match venues</string>
+    <string name="venue_map_hint">Tap a pin to see its matches</string>
+    <string name="venue_count">%1$d venues, %2$d upcoming matches</string>
+    <string name="venue_match_count">%1$d upcoming matches here</string>
     <string name="match_live">Live now</string>
     <string name="completed_winner">Winner: %1$s</string>
     <string name="result_unavailable">Result unavailable</string>
