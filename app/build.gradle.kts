@@ -88,4 +88,7 @@ dependencies {
 
     // timber writes debug logs to logcat.
     implementation(libs.timber)
+
+    // osmdroid shows openstreetmap maps (lab 08).
+    implementation(libs.osmdroid)
 }

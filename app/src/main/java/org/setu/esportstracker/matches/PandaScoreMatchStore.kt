@@ -166,10 +166,20 @@ object PandaScoreMatchStore : MatchStore {
         val startMillis = parseTime(scheduledAt) ?: return null
 
         // uses a fallback if the tournament name is missing.
-        val competition = item.optJSONObject("tournament")
+        val tournament = item.optJSONObject("tournament")
+        val competition = tournament
             ?.optString("name")
             .orEmpty()
             .ifBlank { "Unknown tournament" }
+
+        // the tournament says where it is played. country is null for online events.
+        val country = tournament?.optString("country")
+            ?.takeUnless { it.isBlank() || it == "null" }
+        val region = tournament?.optString("region")
+            ?.takeUnless { it.isBlank() || it == "null" }
+
+        // type is "online", "offline" (lan) or "online/offline".
+        val online = tournament?.optString("type") == "online"
 
         // pandascore may give no winner for a match.
         val apiWinnerId = item.optLong("winner_id", -1L)
@@ -191,7 +201,10 @@ object PandaScoreMatchStore : MatchStore {
             game = "CS2",
             competition = competition,
             startTimeUtcMillis = startMillis,
-            winnerTeamId = winnerId
+            winnerTeamId = winnerId,
+            country = country,
+            region = region,
+            online = online
         )
     }
 
